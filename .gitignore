@@ -44,3 +44,5 @@ apps/mobile/dist/
 # manual Hostinger deploy zips — built locally, never committed
 deploy-zips/
 
+# re-written by `next dev` on every run — tooling noise, not project code
+AGENTS.md
