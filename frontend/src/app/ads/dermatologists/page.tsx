@@ -235,8 +235,7 @@ function AuditCard() {
         />
       </Suspense>
       <p className="mt-4 text-center text-xs text-muted-foreground">
-        {siteConfig.contact.phonePrimary} · {siteConfig.contact.phoneSecondary} ·{' '}
-        {siteConfig.contact.phoneCanada}
+        {siteConfig.contact.phonePrimary} · {siteConfig.contact.phoneCanada}
       </p>
     </div>
   );

@@ -21,7 +21,7 @@ The codebase runs two brands off one Next.js app: **xpertppc.com**, the PPC agen
 
 **Footer (main site):** Company column (Home, About Us, Case Studies, "Meet Our Expert" → `/team/umer-khan`, Upwork profile link), Contact column (two WhatsApp numbers, a Canada phone line, email, "Global Remote Team" + Calgary AB address), social icons (LinkedIn, Facebook, YouTube, two Upwork links), legal row (Privacy Policy, Terms of Service, Sitemap).
 
-**Contact info used sitewide:** `+971 58 674 0167` (UAE), `+92 300 683 4017`, `+1 587-893-5511` (Canada — used on the restaurant lander), `umer@xpertppc.com`, a WhatsApp deep link, and a Calgary, AB mailing address alongside "Global Remote Team."
+**Contact info used sitewide:** `+971 58 674 0167` (UAE), `+1 587-893-5511` (Canada — used on the restaurant lander), `umer@xpertppc.com`, a WhatsApp deep link, and a Calgary, AB mailing address alongside "Global Remote Team."
 
 **Structural gaps worth flagging up front:** `/industries` and `/team` have no index/listing page — they're reachable only through the nav dropdown or footer links, never a browsable gallery. Same for `/xpert-ppc-digital-academy` (only its `[slug]` detail pages exist). A redesign is a natural place to add proper index pages for these.
 

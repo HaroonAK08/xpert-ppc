@@ -17,8 +17,6 @@ export const siteConfig = {
   contact: {
     phonePrimary: '+971 58 674 0167',
     phonePrimaryRaw: '+971586740167',
-    phoneSecondary: '+92 300 683 4017',
-    phoneSecondaryRaw: '+923006834017',
     phoneCanada: '+1 587-893-5511',
     phoneCanadaRaw: '+15878935511',
     email: 'umer@xpertppc.com',

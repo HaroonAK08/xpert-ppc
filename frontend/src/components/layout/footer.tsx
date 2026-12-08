@@ -229,11 +229,6 @@ export function Footer() {
             <div className="flex flex-col space-y-4">
               <div className="flex flex-col items-start gap-2">
                 <WhatsAppNumberButton size="sm" />
-                <WhatsAppNumberButton
-                  size="sm"
-                  phone={siteConfig.contact.phoneSecondary}
-                  phoneRaw={siteConfig.contact.phoneSecondaryRaw}
-                />
                 <a
                   href={`tel:${siteConfig.contact.phoneCanadaRaw}`}
                   className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors duration-300 hover:text-primary"
