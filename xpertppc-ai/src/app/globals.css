@@ -1,0 +1,16 @@
+/*
+ * Tailwind is installed but intentionally unused for styling: no utility
+ * appears anywhere in src/, and preflight stays off. The directives are kept
+ * so the toolchain does not change; the reset now lives in base.css.
+ *
+ * @import must precede the directives — PostCSS inlines these first.
+ */
+@import "../styles/tokens.css";
+@import "../styles/base.css";
+@import "../styles/components.css";
+@import "../styles/marketing.css";
+@import "../styles/app.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

@@ -1,0 +1,850 @@
+/*
+ * Component layer.
+ *
+ * Every class the application already uses is redefined here under the new
+ * system, so the redesign reaches `report-upload.tsx` and `audit-sections.tsx`
+ * without editing either file. New primitives are added alongside; the legacy
+ * names are kept where they are already semantic (`.btn`, `.form-control`,
+ * `.note`, `.calc-card`) rather than renamed for the sake of it.
+ */
+
+/* ================================================================== *
+ * Buttons
+ * ================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  border: 1px solid transparent;
+  border-radius: var(--r-md);
+  padding: 10px var(--sp-5);
+  min-height: 42px;
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition),
+    color var(--transition), box-shadow var(--transition);
+}
+.btn:hover { text-decoration: none; }
+.btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+/* The one primary action on a screen. Orange is not a decoration. */
+.btn-orange {
+  background: var(--accent-600);
+  border-color: var(--accent-600);
+  color: var(--text-inverse);
+  box-shadow: var(--sh-xs);
+}
+.btn-orange:hover {
+  background: var(--accent-700);
+  border-color: var(--accent-700);
+  color: var(--text-inverse);
+}
+.btn-orange:focus-visible { box-shadow: var(--focus-ring-accent); }
+
+.btn-primary {
+  background: var(--brand-600);
+  border-color: var(--brand-600);
+  color: var(--text-inverse);
+  box-shadow: var(--sh-xs);
+}
+.btn-primary:hover {
+  background: var(--brand-700);
+  border-color: var(--brand-700);
+  color: var(--text-inverse);
+}
+
+/* Secondary. The legacy `.btn-outline` was an orange-on-white twin of the
+   primary, so two equal-weight actions competed in every form. */
+.btn-outline {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+.btn-outline:hover {
+  background: var(--n-50);
+  border-color: var(--n-400);
+  color: var(--text);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--brand-600);
+}
+.btn-ghost:hover { background: var(--brand-50); color: var(--brand-700); }
+
+.btn-outline-inverse {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.4);
+  color: var(--text-inverse);
+}
+.btn-outline-inverse:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.7);
+  color: var(--text-inverse);
+}
+.btn-outline-inverse:focus-visible { box-shadow: var(--focus-ring-inverse); }
+
+.btn-sm { min-height: 34px; padding: 6px var(--sp-3); font-size: var(--fs-sm); }
+.btn-lg { min-height: 50px; padding: 13px var(--sp-7); font-size: var(--fs-md); }
+
+/* Disabled had no treatment at all — an inert orange button looked live. */
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  background: var(--n-100);
+  border-color: var(--n-200);
+  color: var(--n-400);
+  box-shadow: none;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Icon-only control. `.icon-btn` was referenced by the header and defined by
+   nothing, so the mobile menu was an unstyled glyph with no tap target. */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--r-md);
+  color: var(--text);
+  font-size: var(--fs-lg);
+  line-height: 1;
+  transition: background-color var(--transition), border-color var(--transition);
+}
+.icon-btn:hover { background: var(--n-100); }
+.icon-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.icon-btn svg { width: 22px; height: 22px; }
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  align-items: center;
+}
+
+/* ================================================================== *
+ * Forms
+ * ================================================================== */
+
+.form-field {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.form-field-label {
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.form-field-optional {
+  color: var(--text-muted);
+  font-weight: var(--fw-regular);
+}
+
+.form-field-hint {
+  display: block;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.form-control {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px var(--sp-3);
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  font-family: var(--font-sans);
+  font-size: var(--fs-md);
+  line-height: 1.4;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition),
+    background-color var(--transition);
+}
+.form-control::placeholder { color: var(--n-400); }
+.form-control:hover { border-color: var(--n-400); }
+.form-control:focus,
+.form-control:focus-visible {
+  border-color: var(--brand-500);
+  box-shadow: var(--focus-ring);
+  outline: none;
+}
+.form-control:disabled {
+  background: var(--n-50);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+/* A native select rendered three different ways next to custom inputs. */
+select.form-control {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: var(--sp-10);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23677489' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--sp-3) center;
+  background-size: 20px 20px;
+}
+
+textarea.form-control {
+  min-height: 128px;
+  padding: var(--sp-3);
+  resize: vertical;
+  line-height: var(--lh-normal);
+}
+
+.form-control[type='file'] {
+  padding: 7px var(--sp-2) 7px var(--sp-2);
+  cursor: pointer;
+}
+.form-control[type='file']::file-selector-button {
+  margin-right: var(--sp-3);
+  padding: 7px var(--sp-4);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-sm);
+  background: var(--n-50);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+.form-control[type='file']::file-selector-button:hover { background: var(--n-100); }
+
+.form-control[type='number'] { font-variant-numeric: tabular-nums; }
+
+/* Stacked form, used by `Tool`, `ReportUpload`, `LeadForm`. */
+.tool-form {
+  display: grid;
+  gap: var(--sp-5);
+  width: 100%;
+  max-width: 580px;
+}
+
+.consent-check {
+  display: flex;
+  gap: var(--sp-3);
+  align-items: flex-start;
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--n-50);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-regular);
+  line-height: 1.5;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.consent-check input {
+  margin: 2px 0 0;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--brand-600);
+  cursor: pointer;
+}
+
+/* ================================================================== *
+ * Surfaces: panel, card
+ * ================================================================== */
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: var(--sp-6);
+}
+
+.panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: var(--sp-4);
+}
+.panel-title {
+  margin: 0;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+}
+
+/* ================================================================== *
+ * Callouts — `.note` carried five different jobs with one beige box, so an
+ * API failure read exactly like a help hint. Tone is now explicit, and the
+ * untoned default stays neutral for the files still using it unchanged.
+ * ================================================================== */
+
+.note,
+.callout {
+  position: relative;
+  margin: 0;
+  padding: var(--sp-4) var(--sp-5);
+  background: var(--n-50);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--n-300);
+  border-radius: var(--r-md);
+  color: var(--text-secondary);
+  font-size: var(--fs-base);
+  line-height: var(--lh-normal);
+}
+.note > p,
+.callout > p { margin-bottom: var(--sp-2); }
+.note > p:last-child,
+.callout > p:last-child { margin-bottom: 0; }
+.note > ul,
+.callout > ul { margin-bottom: 0; }
+.note strong,
+.note b,
+.callout strong,
+.callout b { color: var(--text); }
+
+.callout-info {
+  background: var(--brand-50);
+  border-color: var(--brand-100);
+  border-left-color: var(--brand-500);
+  color: var(--brand-900);
+}
+.callout-success {
+  background: var(--success-50);
+  border-color: var(--success-200);
+  border-left-color: var(--success-600);
+  color: var(--success-700);
+}
+.callout-warning {
+  background: var(--warning-50);
+  border-color: var(--warning-200);
+  border-left-color: var(--warning-600);
+  color: var(--warning-700);
+}
+.callout-danger {
+  background: var(--danger-50);
+  border-color: var(--danger-200);
+  border-left-color: var(--danger-600);
+  color: var(--danger-700);
+}
+
+.callout-title {
+  margin: 0 0 var(--sp-2);
+  font-weight: var(--fw-semibold);
+  color: inherit;
+  font-size: var(--fs-base);
+}
+
+/* ================================================================== *
+ * Badges
+ * ================================================================== */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px var(--sp-2);
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  white-space: nowrap;
+}
+.badge-neutral { background: var(--n-100); border-color: var(--n-200); color: var(--n-700); }
+.badge-info    { background: var(--brand-50); border-color: var(--brand-100); color: var(--brand-700); }
+.badge-success { background: var(--success-50); border-color: var(--success-200); color: var(--success-700); }
+.badge-warning { background: var(--warning-50); border-color: var(--warning-200); color: var(--warning-700); }
+.badge-danger  { background: var(--danger-50); border-color: var(--danger-200); color: var(--danger-700); }
+
+.badge-dot::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: var(--r-full);
+  background: currentColor;
+  flex: none;
+}
+
+/* ================================================================== *
+ * Chips — were defined twice with opposing palettes across two files.
+ * ================================================================== */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 8px var(--sp-4);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-full);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: var(--fs-base);
+  font-weight: var(--fw-medium);
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition),
+    color var(--transition);
+}
+.chip:hover { border-color: var(--brand-300); color: var(--brand-700); background: var(--brand-50); }
+.chip:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.chip.active {
+  background: var(--brand-800);
+  border-color: var(--brand-800);
+  color: var(--text-inverse);
+}
+.chip.active:hover { background: var(--brand-900); border-color: var(--brand-900); color: var(--text-inverse); }
+
+/* ================================================================== *
+ * Metric tiles — four implementations collapse here. `.grid-3` and
+ * `.calc-*` keep their names because files under concurrent edit use them.
+ * ================================================================== */
+
+.metric-grid,
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: var(--sp-3);
+}
+
+.metric,
+.calc-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  padding: var(--sp-4) var(--sp-5);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  min-width: 0;
+}
+
+.metric-label,
+.calc-label {
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.metric-value,
+.calc-value {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-semibold);
+  line-height: 1.2;
+  letter-spacing: var(--tracking-tight);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.metric-value .unit,
+.calc-value .unit {
+  font-size: 0.6em;
+  font-weight: var(--fw-medium);
+  color: var(--text-muted);
+  margin-left: 2px;
+}
+
+.calc-note {
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.metric-value:empty::after { content: '—'; color: var(--n-400); }
+
+/* A tile whose value is a sentence rather than a number — the `Stat` helper
+   is used for both, and 26px prose in a tile reads as a headline. */
+.calc-card .calc-value.is-text {
+  font-family: var(--font-sans);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-medium);
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+/* ================================================================== *
+ * Tables
+ * ================================================================== */
+
+.table-wrap {
+  position: relative;
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  -webkit-overflow-scrolling: touch;
+}
+.table-wrap > table { border: 0; border-radius: 0; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-base);
+}
+
+thead th,
+tbody tr:first-child th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--n-50);
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+th, td {
+  text-align: left;
+  padding: var(--sp-3) var(--sp-4);
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+th {
+  font-weight: var(--fw-semibold);
+  color: var(--text);
+}
+
+tbody tr:last-child th,
+tbody tr:last-child td { border-bottom: 0; }
+
+tbody tr:hover td { background: var(--n-25); }
+
+/* Label/value tables (configuration, evidence) read as definition lists. */
+tbody th[scope='row'],
+tbody tr > th:first-child:not(:only-child) {
+  position: static;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-medium);
+  white-space: normal;
+}
+
+/* ================================================================== *
+ * Score display
+ * ================================================================== */
+
+.score-display {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-5) var(--sp-8);
+  padding: var(--sp-6);
+  background: var(--brand-900);
+  border-radius: var(--r-lg);
+  color: var(--text-inverse);
+}
+.score-figure {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-3);
+  font-family: var(--font-display);
+  letter-spacing: var(--tracking-tight);
+}
+.score-grade {
+  font-size: clamp(2.5rem, 1.8rem + 2.6vw, 3.25rem);
+  font-weight: var(--fw-bold);
+  line-height: 1;
+  color: var(--text-inverse);
+}
+.score-out-of {
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-medium);
+  color: var(--text-inverse-muted);
+  font-variant-numeric: tabular-nums;
+}
+.score-body { flex: 1 1 280px; min-width: 0; }
+.score-body p { color: var(--text-inverse-muted); }
+.score-body strong { color: var(--text-inverse); }
+
+.meter {
+  height: 8px;
+  border-radius: var(--r-full);
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+.meter-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent-500);
+  transition: width 400ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.meter-on-light { background: var(--n-200); }
+.meter-on-light .meter-fill { background: var(--brand-500); }
+
+/* ================================================================== *
+ * Comparison bar — benchmark rows were signed percentages in a prose cell.
+ * ================================================================== */
+
+.compare {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 140px;
+}
+.compare-track {
+  position: relative;
+  flex: 1;
+  height: 6px;
+  border-radius: var(--r-full);
+  background: var(--n-100);
+  overflow: hidden;
+}
+.compare-track::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--n-300);
+}
+.compare-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: var(--r-full);
+  background: var(--n-400);
+}
+.compare-better .compare-fill { background: var(--success-600); }
+.compare-worse .compare-fill { background: var(--danger-600); }
+.compare-value {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.compare-better .compare-value { color: var(--success-700); }
+.compare-worse .compare-value { color: var(--danger-700); }
+
+/* ================================================================== *
+ * Finding / recommendation cards
+ * ================================================================== */
+
+.finding {
+  padding: var(--sp-5);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--n-300);
+  border-radius: var(--r-md);
+}
+.finding + .finding { margin-top: var(--sp-3); }
+.finding-high     { border-left-color: var(--danger-600); }
+.finding-medium   { border-left-color: var(--warning-600); }
+.finding-low      { border-left-color: var(--brand-400); }
+.finding-info     { border-left-color: var(--n-300); }
+
+.finding-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-2);
+}
+.finding-title {
+  margin: 0;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+  line-height: 1.35;
+}
+.finding-section-label {
+  margin: var(--sp-4) 0 var(--sp-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.02em;
+  color: var(--text-secondary);
+}
+
+/* ================================================================== *
+ * Empty / loading
+ * ================================================================== */
+
+.empty-state {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: var(--sp-10) var(--sp-6);
+  background: var(--bg-subtle);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--r-lg);
+  color: var(--text-muted);
+  font-size: var(--fs-base);
+  text-align: center;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--n-100) 25%, var(--n-50) 37%, var(--n-100) 63%);
+  background-size: 400% 100%;
+  border-radius: var(--r-sm);
+  animation: skeleton-sweep 1.4s ease infinite;
+}
+@keyframes skeleton-sweep {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+.spinner {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: var(--r-full);
+  animation: spin 0.6s linear infinite;
+  flex: none;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ================================================================== *
+ * Code / JSON output
+ * ================================================================== */
+
+pre.note,
+.code-block {
+  padding: var(--sp-4);
+  background: var(--brand-950);
+  border: 1px solid var(--brand-800);
+  border-left-width: 1px;
+  border-radius: var(--r-md);
+  color: #d7e2f5;
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-x: auto;
+}
+
+/* ================================================================== *
+ * FAQ (`<details>` / `<summary>`)
+ * ================================================================== */
+
+.gr-faq {
+  border-top: 1px solid var(--border);
+}
+.gr-faq details {
+  border-bottom: 1px solid var(--border);
+  padding: var(--sp-5) 0;
+}
+.gr-faq summary {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+  line-height: 1.4;
+  color: var(--text);
+  cursor: pointer;
+  list-style: none;
+}
+.gr-faq summary::-webkit-details-marker { display: none; }
+.gr-faq summary::after {
+  content: '+';
+  flex: none;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-full);
+  color: var(--brand-600);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-regular);
+  line-height: 1;
+  transition: background-color var(--transition), color var(--transition);
+}
+.gr-faq summary:hover::after { background: var(--brand-50); }
+.gr-faq summary:focus-visible { outline: none; }
+.gr-faq summary:focus-visible::after { box-shadow: var(--focus-ring); }
+.gr-faq details[open] summary::after { content: '–'; background: var(--brand-600); border-color: var(--brand-600); color: var(--text-inverse); }
+.gr-faq p {
+  margin: var(--sp-3) 0 0;
+  max-width: 76ch;
+  color: var(--text-secondary);
+  font-size: var(--fs-md);
+  line-height: var(--lh-relaxed);
+}
+
+.faq-2col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 0 var(--sp-12);
+  align-items: start;
+  border-top: 0;
+}
+.faq-2col details { break-inside: avoid; }
+
+/* ================================================================== *
+ * Misc shared
+ * ================================================================== */
+
+.kicker {
+  display: block;
+  margin: 0 0 var(--sp-3);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--brand-500);
+}
+
+.crumbs {
+  margin: 0 0 var(--sp-5);
+  font-size: var(--fs-base);
+  color: var(--text-muted);
+}
+.crumbs a { color: var(--brand-600); }
+
+.stack-sm > * + * { margin-top: var(--sp-3); }
+.stack-md > * + * { margin-top: var(--sp-5); }
+.stack-lg > * + * { margin-top: var(--sp-8); }
+
+.lede,
+.pg-lede {
+  max-width: 68ch;
+  margin: 0 0 var(--sp-6);
+  font-size: var(--fs-lg);
+  line-height: var(--lh-normal);
+  color: var(--text-secondary);
+  font-weight: var(--fw-regular);
+}
+
+/* DataTable numeric columns. */
+th.is-numeric,
+td.is-numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Score-coloured meters. */
+.meter-success .meter-fill { background: var(--success-600); }
+.meter-warning .meter-fill { background: var(--warning-600); }
+.meter-danger .meter-fill { background: var(--danger-600); }
+.metric > .meter { margin-top: var(--sp-2); }

@@ -1,0 +1,453 @@
+/*
+ * Application layer: the tool and report surfaces.
+ *
+ * Marketing pages are editorial; everything a user *operates* reads as an
+ * analytics console — a bordered input panel on the left, results on a sunken
+ * field to the right, data in real tables.
+ */
+
+/* ================================================================== *
+ * Tool workspace
+ * ================================================================== */
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(320px, 420px) minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 40px);
+  align-items: start;
+  padding-block: var(--sp-8) var(--section-y);
+}
+
+.workspace-panel {
+  position: sticky;
+  top: calc(var(--header-h) + var(--sp-5));
+  padding: var(--sp-6);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-sm);
+}
+.workspace-panel .tool-form,
+.workspace-panel .calc-form { max-width: none; }
+
+.workspace-output { min-width: 0; }
+
+@media (max-width: 960px) {
+  .workspace { grid-template-columns: minmax(0, 1fr); }
+  .workspace-panel { position: static; }
+}
+
+.panel-eyebrow {
+  margin: 0 0 var(--sp-1);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ================================================================== *
+ * Calculator forms and results
+ * ================================================================== */
+
+.calc-form {
+  display: grid;
+  gap: var(--sp-4);
+}
+.calc-form label {
+  display: grid;
+  gap: var(--sp-2);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-base);
+}
+.calc-form small {
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.calc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  align-items: center;
+  margin-top: var(--sp-1);
+}
+
+.calc-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--sp-3);
+  align-content: start;
+}
+.calc-results > p:not([class]) {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: var(--fs-base);
+  line-height: var(--lh-normal);
+  color: var(--text-secondary);
+}
+
+/* A results field reads as a surface, not as loose boxes on white. */
+.results-field {
+  padding: var(--sp-5);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+}
+.results-field > .calc-results > .calc-card,
+.results-field > .metric-grid > .metric { box-shadow: var(--sh-xs); }
+
+/* ================================================================== *
+ * Report structure
+ * ================================================================== */
+
+.report-section {
+  margin-top: var(--section-y);
+  scroll-margin-top: calc(var(--header-h) + var(--sp-5));
+}
+.report-section > h2 {
+  padding-bottom: var(--sp-3);
+  margin-bottom: var(--sp-5);
+  border-bottom: 1px solid var(--border);
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-bold);
+}
+
+/* Configuration / evidence tables: label column fixed, value column fluid. */
+.config-table th:first-child { width: 220px; }
+@media (max-width: 620px) {
+  .config-table th:first-child { width: auto; }
+}
+
+.severity-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin: 0 0 var(--sp-5);
+  padding: 0;
+  list-style: none;
+}
+
+.limitations {
+  margin: 0;
+  padding-left: var(--sp-5);
+  color: var(--text-secondary);
+  font-size: var(--fs-base);
+  line-height: var(--lh-normal);
+}
+.limitations li { margin: var(--sp-2) 0; }
+
+.source-cell {
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  color: var(--text-muted);
+  max-width: 28ch;
+}
+.source-cell a { font-weight: var(--fw-medium); }
+
+.match-cell {
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  color: var(--text-muted);
+  max-width: 30ch;
+}
+
+/* ================================================================== *
+ * Responsive table → card fallback
+ *
+ * `overflow-x: auto` was the only mechanism, so the six-column benchmark
+ * table (two of them prose) was a very wide horizontal scroll on a phone.
+ * ================================================================== */
+
+@media (max-width: 720px) {
+  .table-cards { border: 0; background: transparent; overflow: visible; }
+  .table-cards table { display: block; }
+  .table-cards thead { display: none; }
+  .table-cards tbody { display: grid; gap: var(--sp-3); }
+  .table-cards tbody tr {
+    display: grid;
+    gap: var(--sp-1);
+    padding: var(--sp-4);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+  }
+  .table-cards tbody tr:hover td { background: transparent; }
+  .table-cards tbody td {
+    display: grid;
+    grid-template-columns: minmax(96px, 38%) minmax(0, 1fr);
+    gap: var(--sp-3);
+    padding: var(--sp-1) 0;
+    border: 0;
+    text-align: left !important;
+  }
+  .table-cards tbody td::before {
+    content: attr(data-label);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-semibold);
+    color: var(--text-muted);
+  }
+  .table-cards tbody td:first-child {
+    grid-template-columns: 1fr;
+    padding-bottom: var(--sp-2);
+    margin-bottom: var(--sp-1);
+    border-bottom: 1px solid var(--border-soft);
+    font-weight: var(--fw-semibold);
+    font-size: var(--fs-md);
+  }
+  .table-cards tbody td:first-child::before { display: none; }
+  .source-cell, .match-cell { max-width: none; }
+}
+
+/* ================================================================== *
+ * Inline-style bridge
+ *
+ * `audit-sections.tsx` and `report-upload.tsx` are being edited elsewhere, so
+ * their 76 inline styles still win on the properties they set. These rules
+ * cover everything the inline styles do NOT set, so those files pick up the
+ * new system now and lose their inline sizes in the later pass.
+ * ================================================================== */
+
+.pg-shell > .note,
+.pg-shell > div > .note { max-width: none; }
+
+/* Findings and recommendations are `<article className="note">` today. */
+article.note {
+  background: var(--surface);
+  border-left-width: 3px;
+}
+article.note > p:first-child { color: var(--text); }
+
+/* Their severity label is a bare span with an inline 12px size. */
+article.note span[style*='uppercase'],
+article.note span[style*='UPPERCASE'] {
+  display: inline-block;
+  margin-bottom: var(--sp-1);
+  padding: 2px var(--sp-2);
+  border-radius: var(--r-sm);
+  background: var(--n-100);
+  color: var(--text-secondary);
+  letter-spacing: 0.04em !important;
+  font-weight: var(--fw-semibold);
+}
+
+/* ================================================================== *
+ * `Tool` console layout
+ *
+ * Every tool page passes one flat list of children into a single <form>, so
+ * the two columns are made by placing the results block explicitly in column
+ * two and letting the fields auto-place down column one. `:has()` keeps the
+ * single-column layout for tools that have no results block yet.
+ * ================================================================== */
+
+.tool-body { padding-block: var(--sp-8) var(--section-y); }
+
+.tool-form:has(> .calc-results),
+.tool-form:has(> pre.note) {
+  max-width: none;
+  grid-template-columns: minmax(300px, 400px) minmax(0, 1fr);
+  column-gap: clamp(24px, 3vw, 44px);
+  align-items: start;
+}
+
+.tool-form > .calc-results,
+.tool-form > pre.note {
+  grid-column: 2;
+  grid-row: 1 / span 40;
+  align-self: stretch;
+  margin: 0;
+}
+
+.tool-form > .calc-results {
+  align-content: start;
+  padding: var(--sp-5);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+}
+.tool-form > .calc-results > .calc-card { box-shadow: var(--sh-xs); }
+
+.results-label {
+  grid-column: 1 / -1;
+  margin: 0 0 var(--sp-1);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* An empty results column before anything has been entered. */
+.tool-form > .calc-results:not(:has(.calc-card, p:nth-child(2)))::after {
+  content: 'Results appear here.';
+  grid-column: 1 / -1;
+  padding: var(--sp-8) var(--sp-4);
+  color: var(--text-muted);
+  font-size: var(--fs-base);
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .tool-form:has(> .calc-results),
+  .tool-form:has(> pre.note) { grid-template-columns: minmax(0, 1fr); }
+  .tool-form > .calc-results,
+  .tool-form > pre.note { grid-column: 1; grid-row: auto; }
+}
+
+/* Repeatable input row (`/promotion-roi`). */
+.tactic-row {
+  display: grid;
+  grid-template-columns: minmax(140px, 1.6fr) repeat(3, minmax(90px, 1fr));
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+}
+.tactic-row + .tactic-row { margin-top: calc(var(--sp-4) * -1 + var(--sp-5)); }
+@media (max-width: 700px) {
+  .tactic-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+
+/* ================================================================== *
+ * Generated ad copy
+ * ================================================================== */
+
+.copy-group + .copy-group { margin-top: var(--sp-5); }
+
+.copy-lines { list-style: none; margin: 0; padding: 0; }
+.copy-lines li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-4);
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  padding: var(--sp-3) 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+.copy-lines li:last-child { border-bottom: 0; padding-bottom: 0; }
+.copy-line-text {
+  flex: 1 1 240px;
+  min-width: 0;
+  font-size: var(--fs-md);
+  line-height: 1.45;
+  color: var(--text);
+}
+.copy-line-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex: none;
+}
+
+/* 404 / error boundary. */
+.status-page {
+  display: grid;
+  justify-items: start;
+  padding-block: clamp(64px, 10vw, 128px);
+  max-width: var(--container-narrow);
+}
+.status-page h1 { margin-bottom: var(--sp-4); }
+
+/* ================================================================== *
+ * Report section internals
+ * ================================================================== */
+
+.config-summary { margin-top: var(--sp-4); }
+.config-summary > * + * { margin-top: var(--sp-3); }
+
+.config-summary-heading {
+  margin: 0;
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
+  color: var(--text);
+}
+.config-summary-note { margin: 0; }
+
+.score-coverage {
+  margin: 0 0 var(--sp-3);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
+  color: var(--text-inverse);
+}
+
+.severity-summary li { margin: 0; }
+
+.finding-body {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: var(--lh-normal);
+}
+.finding-body + * { margin-top: var(--sp-4); }
+
+.finding-campaigns {
+  margin: var(--sp-4) 0 0;
+  font-size: var(--fs-base);
+  color: var(--text-secondary);
+}
+.finding-campaigns b { color: var(--text); }
+
+.finding-outcome {
+  margin: var(--sp-4) 0 0;
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--success-50);
+  border-radius: var(--r-sm);
+  color: var(--success-700);
+  font-size: var(--fs-base);
+  line-height: 1.5;
+}
+
+.finding .table-wrap { margin-top: var(--sp-2); }
+
+.report-provenance {
+  margin: var(--sp-4) 0 0;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.match-cell-text {
+  display: block;
+  margin-top: 2px;
+}
+
+/* Recommendation priority comes through as the raw enum word. */
+.finding-head .badge { text-transform: capitalize; }
+
+/* ================================================================== *
+ * Metric tiles rendered as `.note`
+ *
+ * `report-upload.tsx` and `reports/[id]` build their nine summary tiles from
+ * `.grid-3 > .note` with the value sized by an inline style. Both files are
+ * being changed elsewhere, so the tile treatment is applied here instead of
+ * editing their markup; the inline `fontSize: 28` is close enough to the
+ * token to sit correctly until those files adopt `.metric` directly.
+ * ================================================================== */
+
+.grid-3 > .note {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: var(--sp-4) var(--sp-5);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left-width: 1px;
+  border-radius: var(--r-md);
+}
+.grid-3 > .note > p:first-child {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--text-muted);
+}
+.grid-3 > .note > p:nth-child(2) {
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  line-height: 1.2;
+  letter-spacing: var(--tracking-tight);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
